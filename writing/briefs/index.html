@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Short, source-linked technology updates for engineers: what changed, what didn't, and what to do with it.">
+  <title>Engineering News Briefs · Yossi Ben Hagai</title>
+  <link rel="canonical" href="https://yossibh.github.io/writing/briefs/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #d7e1ea; background: #0a0e12; line-height: 1.65; }
+    body { margin: 0; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    nav, time, footer { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    nav { margin-bottom: 24px; }
+    a { color: #5cd2a3; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #5cd2a3; outline-offset: 4px; }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 12px; }
+    h2 { margin: .35em 0; font-size: 1.35rem; }
+    h2 a { color: inherit; text-decoration-color: #5cd2a3; }
+    article { margin: 22px 0 0; padding: 16px; background: #111820; border: 1px solid #263543; border-radius: 8px; scroll-margin-top: 1em; }
+    article p { margin: 8px 0; }
+    time, .source, footer { color: #a3b1be; font-size: .87rem; }
+    footer { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Site navigation"><a href="/writing/">← Writing</a></nav>
+    <h1>Engineering News Briefs</h1>
+    <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
+    <!-- BRIEFS_INSERT_HERE -->
+    <article id="codex-test-diffs">
+      <time datetime="2026-12-12">December 12, 2026</time>
+      <h2><a href="#codex-test-diffs">Codex can now show test diffs by default</a></h2>
+      <p>A fix can look convincing while its tests quietly stop checking the behavior you care about. In its December 10 release, Codex added an option to leave test diffs expanded in code review. Previously, when they were collapsed, you had to open them one at a time.</p>
+      <p>This makes the tests easier to review; it doesn’t make them better or replace CI. For an AI-assisted bug fix, look for a test that would fail on the old code and pass on the fix. A green check alone won’t tell you that.</p>
+      <p class="source"><a href="https://openai.com/products/release-notes/?category=codex">Source: OpenAI’s December 10 Codex release notes</a></p>
+    </article>
+    <footer>AI-assisted writing. Primary sources are linked in each brief.</footer>
+  </main>
+</body>
+</html>
