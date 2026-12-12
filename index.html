@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yossi Ben Hagai - Senior SRE · Platform · Security &amp; Networking · Applied AI</title>
-  <meta name="description" content="Yossi Ben Hagai - Senior SRE at Microsoft Sentinel. Working at the intersection of site reliability, software engineering, security &amp; networking, and applied AI." />
+  <title>Yossi Ben Hagai - Senior Software Engineer · Reliability, Security &amp; Networking</title>
+  <meta name="description" content="Yossi Ben Hagai - Senior Software Engineer at Microsoft. I build reliable, secure cloud systems and share hands-on experiments and engineering notes." />
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://yossibh.github.io/" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Yossi Ben Hagai - Senior SRE · Platform · Security &amp; Networking · Applied AI" />
-  <meta property="og:description" content="Senior SRE at Microsoft Sentinel. Working at the intersection of site reliability, software, security &amp; networking, and applied AI." />
+  <meta property="og:title" content="Yossi Ben Hagai - Senior Software Engineer · Reliability, Security &amp; Networking" />
+  <meta property="og:description" content="Senior Software Engineer at Microsoft. I build reliable, secure cloud systems and share hands-on experiments and engineering notes." />
   <meta property="og:url" content="https://yossibh.github.io/" />
   <meta property="og:image" content="https://yossibh.github.io/og.svg" />
   <meta property="og:site_name" content="Yossi Ben Hagai" />
@@ -19,7 +19,7 @@
   <meta property="profile:last_name" content="Ben Hagai" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Yossi Ben Hagai" />
-  <meta name="twitter:description" content="Senior SRE at Microsoft Sentinel. SRE · Platform · Security &amp; Networking · Applied AI." />
+  <meta name="twitter:description" content="Senior Software Engineer at Microsoft. Cloud reliability, security, and hands-on engineering experiments." />
   <meta name="twitter:image" content="https://yossibh.github.io/og.svg" />
   <meta name="twitter:creator" content="@YossiBenHagai" />
   <meta name="author" content="Yossi Ben Hagai" />
@@ -36,13 +36,12 @@
     "familyName": "Ben Hagai",
     "url": "https://yossibh.github.io/",
     "image": "https://yossibh.github.io/og.svg",
-    "jobTitle": "Senior Site Reliability Engineer",
+    "jobTitle": "Senior Software Engineer",
     "worksFor": {
       "@type": "Organization",
-      "name": "Microsoft",
-      "department": "Microsoft Sentinel"
+      "name": "Microsoft"
     },
-    "description": "Senior SRE working at the intersection of site reliability, software engineering, security & networking, and applied AI.",
+    "description": "Senior Software Engineer at Microsoft with a background in site reliability, security, and networking.",
     "knowsAbout": [
       "Site Reliability Engineering",
       "Software Engineering",
@@ -54,8 +53,7 @@
     ],
     "sameAs": [
       "https://github.com/Yossibh",
-      "https://www.linkedin.com/in/yossibenhagai/",
-      "https://netrecon.pages.dev/"
+      "https://www.linkedin.com/in/yossibenhagai/"
     ]
   }
   </script>
@@ -167,6 +165,16 @@
       font-size: 11px; color: var(--fg-dim); border: 1px solid var(--border);
       border-radius: 999px; padding: 3px 10px; background: var(--bg-elev);
     }
+
+    .hero-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--mono); font-size: 14px; }
+    .hero-links a, .project-card a, .site-footer a { text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .featured-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .project-card { padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); }
+    .project-card h3 { margin: 4px 0 8px; font-size: 20px; line-height: 1.25; }
+    .project-card p { margin: 0 0 12px; color: var(--fg-dim); }
+    .project-tag { color: var(--low); font-size: 12px; }
+    @media (max-width: 640px) { .featured-grid { grid-template-columns: 1fr; } }
 
     /* ── Sections ────────────────────────────────────────────────────────── */
     .about-section { padding: 28px 0; border-bottom: 1px dashed var(--border); }
@@ -551,26 +559,39 @@
 
       <h1 class="about-h1">Yossi Ben Hagai</h1>
       <p class="about-lede">
-        Senior SRE at Microsoft Sentinel. Previously DevOps leadership at AT&amp;T, CTO of a
-        cybersecurity startup, head of engineering at telco-scale networking shops. I work at
-        the intersection of <strong>site reliability</strong>, <strong>software engineering</strong>,
-        <strong>security &amp; networking</strong>, and <strong>applied AI</strong>.
+        <strong>Senior Software Engineer at Microsoft.</strong> I build reliable, secure cloud systems.
+        My background spans site reliability, telecom, and cybersecurity startups. Here I share hands-on
+        experiments and notes on how these systems work.
       </p>
-      <div class="about-pills mono">
-        <span class="pill">senior sre</span>
-        <span class="pill">platform eng</span>
-        <span class="pill">zero trust</span>
-        <span class="pill">k8s · iac</span>
-        <span class="pill">llmops · rag · mcp</span>
-        <span class="pill">4 patents</span>
-        <span class="pill">ciso</span>
-      </div>
+      <nav class="hero-links" aria-label="Main navigation">
+        <a href="/writing/">Writing</a>
+        <a href="#featured">Projects</a>
+        <a href="#track-record">Track record</a>
+      </nav>
 
       <div class="prompt mono stats-prompt">
         <span class="p-host">yossi@home</span>:<span class="p-path">~</span>$ cat highlights.md
       </div>
       <div class="stats-output mono">
         4 patents<span class="dot">·</span>2 companies co-founded<span class="dot">·</span>still shipping
+      </div>
+    </section>
+
+    <section class="about-section" id="featured" aria-labelledby="featured-heading">
+      <h2 class="about-h2" id="featured-heading">Featured projects</h2>
+      <div class="featured-grid">
+        <article class="project-card">
+          <span class="project-tag mono">Networking &amp; diagnostics</span>
+          <h3>NetRecon</h3>
+          <p>What can you learn by looking at network diagnostics together? NetRecon brings related signals into one view and exposes them through MCP.</p>
+          <a href="https://netrecon.pages.dev/">Explore NetRecon</a>
+        </article>
+        <article class="project-card">
+          <span class="project-tag mono">Saturday Tech Lab · 01</span>
+          <h3>C2PA Image Provenance Lab</h3>
+          <p>How can two JPEGs look the same while only one passes an integrity check? Compare four examples and see what each check actually tells you.</p>
+          <a href="/c2pa-provenance-lab/">Try the provenance lab</a>
+        </article>
       </div>
     </section>
 
@@ -694,14 +715,14 @@
       </div>
     </section>
 
-    <section class="about-section">
+    <section class="about-section" id="track-record">
       <h2 class="about-h2">Track record</h2>
       <p class="about-muted">
         High-level only. Per-role detail lives on
         <a href="https://www.linkedin.com/in/yossibenhagai/" target="_blank" rel="noopener">LinkedIn</a>.
       </p>
       <ul class="career-list">
-        <li><span class="career-k mono">Now</span><span class="career-v">Senior SRE @ Microsoft Sentinel - Data &amp; Research Enablement</span></li>
+        <li><span class="career-k mono">Now</span><span class="career-v">Senior Software Engineer at Microsoft, with a background in site reliability engineering</span></li>
         <li><span class="career-k mono">Before that</span><span class="career-v">AT&amp;T - DevOps Team Lead, Innovation Lead, DevOps / integration leadership</span></li>
         <li><span class="career-k mono">Startup</span><span class="career-v">CTO &amp; co-founder @ VADO Security - unidirectional networks / cross-domain data diode</span></li>
         <li><span class="career-k mono">Earlier</span><span class="career-v">Head of Engineering at Oasis Communication Technologies · VoIP / backbone / hosting-sec at Internet Gold</span></li>
@@ -731,22 +752,6 @@
     </section>
 
     <section class="about-section">
-      <h2 class="about-h2">Now</h2>
-      <p>
-        Senior SRE at Microsoft Sentinel, working on data &amp; research enablement. On my spare time,
-        writing and building small things that keep me fluent in modern runtimes, LLM-tooled
-        operations, and edge architectures - such as
-        <a href="https://netrecon.pages.dev/" target="_blank" rel="noopener">netrecon</a>,
-        a correlated-diagnostics tool with an MCP interface.
-      </p>
-      <p>
-        And, because a personal site should also be a little fun -
-        <a href="/games/">a small arcade</a>
-        (T-Rex runner, Snake, Tetris, Breakout, Pong, Simon, and an AI-or-Human guessing game).
-      </p>
-    </section>
-
-    <section class="about-section">
       <h2 class="about-h2">Contact</h2>
       <ul class="contact-list mono">
         <li><span class="c-k">linkedin</span> <a href="https://www.linkedin.com/in/yossibenhagai/" target="_blank" rel="noopener">linkedin.com/in/yossibenhagai</a></li>
@@ -757,7 +762,9 @@
     </section>
 
     <footer class="site-footer">
-      <span>static. no tracking. no cookies.</span>
+      <a href="/games/">Arcade</a>
+      <span aria-hidden="true"> · </span>
+      <span>Cookieless Cloudflare Web Analytics.</span>
     </footer>
   </main>
 
