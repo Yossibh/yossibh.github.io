@@ -10,8 +10,8 @@
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
     <text x="100" y="170" font-size="32" fill="#8a99a8">$ whoami --summary</text>
     <text x="100" y="290" font-size="80" font-weight="700" fill="#d7e1ea">Yossi Ben Hagai</text>
-    <text x="100" y="360" font-size="34" fill="#5cd2a3">Senior SRE · Platform · Security &amp; Networking · Applied AI</text>
-    <text x="100" y="430" font-size="24" fill="#8a99a8">Microsoft Sentinel · Tel Aviv</text>
+    <text x="100" y="360" font-size="34" fill="#5cd2a3">Senior Software Engineer at Microsoft</text>
+    <text x="100" y="430" font-size="24" fill="#8a99a8">Cloud reliability · security · networking</text>
     <!-- stats -->
     <text x="100" y="540" font-size="22" fill="#2f8b6d">$ cat highlights.md</text>
     <text x="100" y="580" font-size="24" fill="#d7e1ea">4 patents · 2 companies co-founded · still shipping</text>
