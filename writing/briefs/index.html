@@ -34,9 +34,10 @@
     <!-- BRIEFS_INSERT_HERE -->
     <article id="ai-lattice-cryptanalysis">
       <time datetime="2026-11-30">November 30, 2026</time> <span class="source">· Research release; brief added December 12</span>
-      <h2><a href="#ai-lattice-cryptanalysis">AI found a faster quantum algorithm for lattice problems, but no practical break</a></h2>
-      <p>Faster at what size? That’s the question behind Anthropic’s AI-assisted cryptanalysis papers. The new quantum algorithm scales better than older methods for certain mathematical problems behind post-quantum cryptography. But at the sizes used by ML-KEM and ML-DSA, independent reviewers estimate it would take far more computation than the best previously known methods, which were already impractical. AI helped find the result; nobody demonstrated the attack on a deployed system.</p>
-      <p>On December 3, NIST said it remains confident in its standards. The engineering takeaway: keep migrating, and know where you’d have to make changes if an algorithm needs replacing. The evidence that would change the decision is a credible reduction in attack cost at real deployment sizes.</p>
+      <h2><a href="#ai-lattice-cryptanalysis">AI helped find a new way to attack post-quantum cryptography. It isn’t practical today.</a></h2>
+      <p><strong>What’s a lattice?</strong> Think of the dots on graph paper, but in hundreds of dimensions. Cryptography uses hard problems built from grids like these. One involves hiding a secret in a set of equations by adding small errors. The errors prevent an attacker from simply solving the equations to recover the secret.</p>
+      <p><strong>What changed?</strong> Anthropic used AI to find a new algorithm for a future quantum computer. As certain dimensions of the grid get larger, the new method eventually needs fewer steps than older methods. But at the sizes ML-KEM uses to set up secure connections and ML-DSA uses to sign data, the new method still needs far more work than the best known alternatives.</p>
+      <p><strong>What should engineers do?</strong> Keep moving to post-quantum cryptography, which is designed to resist attacks by quantum computers. NIST says it remains confident in its standards. Keep track of where your software uses each algorithm so you can replace it if the evidence changes.</p>
       <p class="source"><a href="https://cirg.org/statements/1/">Cryptographers’ November 30 assessment</a> · <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST’s December 3 response</a></p>
     </article>
     <footer>AI-assisted writing. Primary sources are linked in each brief.</footer>
