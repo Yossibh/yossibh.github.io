@@ -34,11 +34,16 @@
     <!-- BRIEFS_INSERT_HERE -->
     <article id="ai-lattice-cryptanalysis">
       <time datetime="2026-11-30">November 30, 2026</time> <span class="source">· Research release; brief added December 12</span>
-      <h2><a href="#ai-lattice-cryptanalysis">AI helped find a new way to attack post-quantum cryptography. It isn’t practical today.</a></h2>
-      <p><strong>What’s a lattice?</strong> Think of the dots on graph paper, but in hundreds of dimensions. Cryptography uses hard problems built from grids like these. One involves hiding a secret in a set of equations by adding small errors. The errors prevent an attacker from simply solving the equations to recover the secret.</p>
-      <p><strong>What changed?</strong> Anthropic used AI to find a new algorithm for a future quantum computer. As certain dimensions of the grid get larger, the new method eventually needs fewer steps than older methods. But at the sizes ML-KEM uses to set up secure connections and ML-DSA uses to sign data, the new method still needs far more work than the best known alternatives.</p>
-      <p><strong>What should engineers do?</strong> Keep moving to post-quantum cryptography, which is designed to resist attacks by quantum computers. NIST says it remains confident in its standards. Keep track of where your software uses each algorithm so you can replace it if the evidence changes.</p>
-      <p class="source"><a href="https://cirg.org/statements/1/">Cryptographers’ November 30 assessment</a> · <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST’s December 3 response</a></p>
+      <h2><a href="#ai-lattice-cryptanalysis">An AI-assisted result has not broken today’s quantum-resistant standards</a></h2>
+      <p>Anthropic used AI to find a method for a future quantum computer to attack some of the math behind two security standards. The method gets more efficient than older ones as certain parts of the problem grow. At the sizes the standards use today, it would still take far more work than the best known methods.</p>
+      <p><strong>What do the two standards do?</strong> A secure web connection has two jobs: keep the conversation private and verify who you’re talking to. These standards can help with different jobs:</p>
+      <ul>
+        <li><strong><a href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM</a> helps create a shared secret.</strong> One side publishes a key. The other uses it to create a secret and a message it can send openly. The first side uses its private key and that message to recover the same secret. The two sides can then use that secret to encrypt their conversation.</li>
+        <li><strong><a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA</a> lets you check who signed a message and whether it changed.</strong> The sender signs with a private key. Anyone with the matching public key can check the signature against the message. The signature does not hide the message.</li>
+      </ul>
+      <p><strong>Where does the math come in?</strong> A lattice is a repeating grid of points, like the intersections on graph paper but with many more dimensions. Both standards rely on problems tied to these grids that we believe are hard to solve. In one of those problems, small errors are added to equations so an outsider can’t simply solve them to recover a hidden value.</p>
+      <p><strong>What to do:</strong> Keep moving to standards designed to resist quantum computers. NIST still backs them. Track where you use each standard so you can replace it if an attack becomes practical.</p>
+      <p class="source"><a href="https://cirg.org/statements/1/">November 30 assessment by cryptographers</a> · <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">December 3 response from NIST, the US standards agency</a></p>
     </article>
     <footer>AI-assisted writing. Primary sources are linked in each brief.</footer>
   </main>
