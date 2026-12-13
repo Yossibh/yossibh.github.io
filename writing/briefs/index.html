@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="vite-dev-server-exploited">
+      <time datetime="2026-12-13">December 13, 2026</time>
+      <h2><a href="#vite-dev-server-exploited">Vite’s exploited flaw affects exposed development servers, not static builds</a></h2>
+      <p>On December 11, the U.S. cybersecurity agency CISA added <strong>CVE-2026-140097</strong> to its list of flaws known to be exploited. Vite bundles web apps for release and also runs a development server so you can see edits as you work. On affected versions, someone who can reach that server over the network can run code on the machine hosting it.</p>
+      <p>A host that only serves finished files, such as GitHub Pages for the <a href="https://yossibh.github.io/c2pa-provenance-lab/">C2PA lab</a>, doesn’t run that server. A shared development environment can be exposed even if the public site is static.</p>
+      <p>Check the Vite version your project actually installs against the advisory. If an affected development server is reachable from outside the machine, restrict access and update to a fixed version.</p>
+      <p class="source"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA catalog</a> · <a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7">Vite advisory and fixed versions</a></p>
+    </article>
     <article id="ai-lattice-cryptanalysis">
       <time datetime="2026-11-30">November 30, 2026</time> <span class="source">· Research release; brief added December 12</span>
       <h2><a href="#ai-lattice-cryptanalysis">An AI-assisted result has not broken today’s quantum-resistant standards</a></h2>
