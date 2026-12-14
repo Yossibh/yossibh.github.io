@@ -32,6 +32,13 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="cloudflare-post-quantum-login">
+      <time datetime="2026-12-14">December 14, 2026</time>
+      <h2><a href="#cloudflare-post-quantum-login">Cloudflare can now require post-quantum key exchange on login requests</a></h2>
+      <p>Since August, Cloudflare customers could see in their logs how a browser and Cloudflare agreed on a secret to encrypt an HTTPS connection. As of December 11, Cloudflare can use that result in a rule: for example, let people browse the site but block <code>/login</code> unless their connection combined a conventional key exchange with one designed to resist quantum attacks.</p>
+      <p>Check your login traffic before blocking. A conventional result says what the connection used, not what the browser supports. The rule runs after the connection is set up, so it can reject a request but cannot change the encryption that was negotiated. It also tells you nothing about the separate connection from Cloudflare to your server.</p>
+      <p>Sources: <a href="https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/">December Rules release</a> · <a href="https://developers.cloudflare.com/logs/changelog/logs/">August Logs release</a></p>
+    </article>
     <article id="vite-dev-server-exploited">
       <time datetime="2026-12-13">December 13, 2026</time>
       <h2><a href="#vite-dev-server-exploited">Vite’s exploited flaw affects exposed development servers, not static builds</a></h2>
