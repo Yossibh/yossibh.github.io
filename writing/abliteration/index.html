@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What changing a model's internal refusal signals teaches us about AI safety, and why tool permissions belong outside the model.">
+<title>Abliteration: What happens when an AI model stops saying no? · Engineering Notes</title>
+<link rel="canonical" href="https://yossibh.github.io/writing/abliteration/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;background:#0a0e12;color:#d7e1ea;font-family:system-ui,sans-serif;line-height:1.65}
+body{margin:0}main{max-width:720px;margin:auto;padding:28px 20px 64px}nav,.label{font-family:ui-monospace,monospace;font-size:.87rem}.label,figcaption{color:#a6b5c4}
+h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(2.05rem,6vw,3.25rem);margin:.3em 0 .5em}h2{margin:1.6em 0 .45em;font-size:1.43rem}h3{margin:0 0 .35rem;font-size:1rem;color:#8ae5c1}
+.lede{font-size:1.14rem}a{color:#70e0b4;text-underline-offset:.2em}a:focus-visible{outline:2px solid #70e0b4;outline-offset:4px}
+figure{margin:1.5rem 0}figcaption{font-size:.9rem;margin:.55rem 0 0}
+.lanes,.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.65rem}
+.lanes>div,.access>span,aside{padding:1rem;border:1px solid #2c4051;border-radius:.55rem;background:#111820}
+.lanes p{font-size:.94rem;margin:0}.access>span{display:grid;place-items:center;text-align:center}.access .gate{border-color:#70e0b4}aside{margin-top:2rem}</style>
+</head>
+<body>
+<main>
+<nav aria-label="Site navigation"><a href="/writing/#notes-heading">← Engineering Notes</a></nav>
+<article>
+<header>
+<p class="label">Engineering Notes · <time datetime="2026-12-15">December 15, 2026</time></p>
+<h1>Abliteration: What happens when an AI model stops saying no?</h1>
+</header>
+<p class="lede">An HR assistant refuses to open a coworker's payroll record. Is the record protected because the assistant said no, or because the payroll system won't release it? Those are two different protections. Research on abliteration shows why the distinction matters.</p>
+<h2>From changing the question to changing the model</h2>
+<p>A prompt-based jailbreak tries different wording to get a different answer from the same model. <strong>Abliteration</strong> refers to modifying the model itself to weaken a signal associated with refusal. That usually requires access to the model's internal settings, called <strong>weights</strong>: the numbers learned during training that shape how it processes a request.</p>
+<p>As a model reads a request, each layer produces patterns of numbers, called <strong>activations</strong>, that represent what it has picked up so far. A <strong>direction</strong> is a pattern across those numbers that researchers can track, a bit like following one voice in a noisy room. Arditi and colleagues found that changing one such refusal-related signal changed whether models refused in their tests. Across 13 chat models, they found a direction for each model, not one universal direction shared by all models. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html">Arditi et al., NeurIPS 2024</a>.</p>
+<figure>
+<div class="lanes">
+<div><h3>Prompt-based jailbreak</h3><p>Change the request's wording <span aria-hidden="true">→</span> same model <span aria-hidden="true">→</span> answer may change</p></div>
+<div><h3>Abliteration</h3><p>Same request <span aria-hidden="true">→</span> modify how the model handles a refusal signal <span aria-hidden="true">→</span> answer may change</p></div>
+</div>
+<figcaption>The two approaches intervene in different places. This diagram illustrates the distinction; it does not show measured outcomes.</figcaption>
+</figure>
+<h2>Why there isn't one universal safety switch</h2>
+<p>Follow-up research found distinct internal patterns associated with different kinds of refusal, even though changing those patterns could have broadly similar effects on how often a model refused. There's a useful distinction here: a signal can be a strong lever on observed behavior without explaining all the reasons the model says no. And answering more readily doesn't make a model more knowledgeable or reliable. <a href="https://arxiv.org/abs/2602.02132">Joad et al., 2026</a>.</p>
+<h2>What this means for applications</h2>
+<p>In the payroll example, the AI can relay a request, but the payroll service should check the caller's identity and authorization for that specific record. A request from an employee who isn't authorized should be denied even if the model confidently asks for it. That's a straightforward test for an agent integration: does the protected service reject the request regardless of what the model says?</p>
+<figure>
+<div class="access"><span>Model asks for a record</span><span class="gate">Payroll checks the caller's access</span><span>Unauthorized request denied</span></div>
+<figcaption>Permission is enforced where the data lives. The result does not depend on whether the model would refuse.</figcaption>
+</figure>
+<aside><strong>How this connects to ARTEX:</strong> Microsoft reports that ARTEX can be configured with different models, including ones whose refusals have been weakened. That describes a capability, not evidence that abliteration was used in a particular incident. See <a href="/writing/artex/">ARTEX and tool-using AI</a> or the <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">original Microsoft analysis</a>.</aside>
+</article>
+</main>
+</body>
+</html>
