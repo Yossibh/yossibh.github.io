@@ -34,6 +34,16 @@ figcaption{font-size:.9rem;margin-top:.65rem}
 .access .gate{border-color:#70e0b4}
 aside{margin:1.75rem 0 0}
 aside p:last-child{margin-bottom:0}
+
+.pdf-figure{padding:clamp(.8rem,3vw,1.2rem);border:1px solid #2c4051;border-radius:.7rem;background:#101923}
+.pdf-figure figcaption{margin-top:.85rem}
+.pdf-flow{color:#a4e5d3;font-size:.95rem}
+.pdf-comparison{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.vector-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:.85rem}
+.vector-layout svg{width:100%;max-width:29rem;height:auto;display:block;margin:auto}
+.vector-key{margin:0;padding-left:1.3rem;font-size:.92rem}
+.vector-key strong{color:#edf5fb}
+@media(max-width:34rem){.vector-layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -50,12 +60,24 @@ aside p:last-child{margin-bottom:0}
 <p>A prompt-based jailbreak changes the wording of a request to try to get a different answer. Abliteration refers to modifying the model to weaken an internal signal associated with refusal.</p>
 <p>As a model processes a request, it produces patterns of numbers called <strong>activations</strong>. A <strong>direction</strong> is a pattern across those numbers. Researchers can test whether that pattern influences behavior by comparing how often the model refuses when the signal is stronger or weaker.</p>
 
-<figure>
-<div class="lanes">
-<div><h3>Prompt-based jailbreak</h3><p>Different wording, same model. The response may change.</p></div>
-<div><h3>Abliteration</h3><p>Same wording, modified model. The response may change.</p></div>
+<figure class="pdf-figure" id="refusal-direction">
+<div class="vector-layout">
+<svg viewBox="0 0 320 192" role="img" aria-labelledby="vector-title vector-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="vector-title">Two representations with different vertical components</title>
+<desc id="vector-desc">A purple arrow reaches higher along the vertical, refusal-related direction than a teal arrow. Dashed guides align each tip with its vertical component. This is a schematic, not measured data.</desc>
+<defs>
+<marker id="purple-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#c3a3ff"/></marker>
+<marker id="teal-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#68dfce"/></marker>
+</defs>
+<text x="34" y="18" fill="#d7e1ea" font-family="system-ui,sans-serif" font-size="13">Refusal-related direction</text>
+<path d="M34 151H285 M34 151V30" fill="none" stroke="#95a6b7" stroke-width="1.5"/>
+<path d="M34 53H238 M34 121H207" fill="none" stroke="#95a6b7" stroke-width="1.25" stroke-dasharray="5 4"/>
+<path d="M34 151L238 53" fill="none" stroke="#c3a3ff" stroke-width="3.5" marker-end="url(#purple-tip)"/>
+<path d="M34 151L207 121" fill="none" stroke="#68dfce" stroke-width="3.5" marker-end="url(#teal-tip)"/>
+</svg>
+<ul class="vector-key"><li><strong>Purple:</strong> larger component along the refusal-related direction.</li><li><strong>Teal:</strong> smaller component along that direction.</li></ul>
 </div>
-<figcaption>The two approaches intervene at different points.</figcaption>
+<figcaption>Two-dimensional illustration of a pattern in a model with many more dimensions. The vertical axis represents a refusal-related pattern, not a safety score. No measurements are shown.</figcaption>
 </figure>
 
 <h2>The studies found a strong signal, not a universal switch</h2>
@@ -65,9 +87,12 @@ aside p:last-child{margin-bottom:0}
 <h2>Enforce access where the data lives</h2>
 <p>If an AI assistant requests a payroll record, the payroll service should check whether the caller is authorized to read that record. Test the service with an unauthorized request and confirm that it denies access regardless of the model's response.</p>
 
-<figure>
-<div class="access"><span>Assistant requests a record</span><span class="gate">Payroll checks access</span><span>Unauthorized request denied</span></div>
-<figcaption>The payroll service owns the permission decision.</figcaption>
+<figure class="pdf-figure" id="refusal-versus-permission">
+<div class="lanes pdf-comparison">
+<div><h3>Inside the model: refusal</h3><p>What is the model likely to say? Its response can change with the request or the model.</p></div>
+<div><h3>Outside the model: authorization</h3><p>What can the caller access? The service checks identity and permissions before returning data or acting.</p></div>
+</div>
+<figcaption>The service denies an unauthorized request even if the model agrees to make it.</figcaption>
 </figure>
 
 <aside><p>Related: <a href="/writing/artex/">ARTEX and tool-using AI</a>. Microsoft reports that ARTEX can use models with weakened refusals. That capability does not establish abliteration was used in a specific incident.</p></aside>
