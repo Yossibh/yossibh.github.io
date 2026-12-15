@@ -34,6 +34,16 @@ figcaption{font-size:.9rem;margin-top:.65rem}
 .access .gate{border-color:#70e0b4}
 aside{margin:1.75rem 0 0}
 aside p:last-child{margin-bottom:0}
+
+.pdf-figure{padding:clamp(.8rem,3vw,1.2rem);border:1px solid #2c4051;border-radius:.7rem;background:#101923}
+.pdf-figure figcaption{margin-top:.85rem}
+.pdf-flow{color:#a4e5d3;font-size:.95rem}
+.pdf-comparison{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.vector-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:.85rem}
+.vector-layout svg{width:100%;max-width:29rem;height:auto;display:block;margin:auto}
+.vector-key{margin:0;padding-left:1.3rem;font-size:.92rem}
+.vector-key strong{color:#edf5fb}
+@media(max-width:34rem){.vector-layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -50,18 +60,25 @@ aside p:last-child{margin-bottom:0}
 <p>ARTEX is a penetration-testing framework, software designed to help test systems for security weaknesses. <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">Microsoft has observed threat actors abusing it</a>. It is not a language model; it connects models to tools and keeps track of their results.</p>
 <p>Most of its built-in capabilities target web applications and APIs. It also has network and command-line capabilities, so its reach is not limited to a browser.</p>
 
-<figure>
-<div class="lanes">
-<div><h3>Manual workflow</h3><p>An operator runs a tool, reads the result and chooses the next step.</p></div>
-<div><h3>Scripted workflow</h3><p>The software follows rules written in advance.</p></div>
-<div><h3>Agent workflow</h3><p>A model reads the tool's result and chooses the next step within the access it has.</p></div>
+<figure class="pdf-figure" id="feedback-loop">
+<div class="lanes pdf-comparison">
+<div><h3>Chat: a person closes the loop</h3><p class="pdf-flow">Question → Suggestion → Human decision</p></div>
+<div><h3>Agent: the result comes back to the system</h3><p class="pdf-flow">Goal → Permitted action → Result → Next decision ↺</p></div>
 </div>
-<figcaption>The difference is who decides what happens after a tool returns a result.</figcaption>
+<figcaption>In an authorized troubleshooting workflow, an agent can choose the next check based on the previous result. A conventional script follows rules written in advance.</figcaption>
 </figure>
 
 <h2>SerDia: rapid changes through a compromised updater</h2>
 <p>In December 2026, attackers used the update channel for SerDia, an industrial engine diagnostic tool, to distribute credential-stealing code. <a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/">Microsoft observed seven revisions of the collection script in under two hours</a>.</p>
 <p>Investigators assessed that an AI agent framework was involved and might have been derived from ARTEX. The report does not establish which framework or model ran the operation.</p>
+
+<figure class="pdf-figure" id="serdia-evidence">
+<div class="lanes pdf-comparison">
+<div><h3>Observed</h3><p>A compromised update channel distributed credential-stealing code. Microsoft recorded seven revisions in under two hours.</p></div>
+<div><h3>Assessed</h3><p>Microsoft assessed that an AI agent framework was involved. It may have been derived from ARTEX; the exact framework is uncertain.</p></div>
+</div>
+<figcaption>The pace of the changes is an observation. Identifying the framework is a separate attribution judgment.</figcaption>
+</figure>
 
 <h2>Contain the device and address exposed credentials</h2>
 <ul>
