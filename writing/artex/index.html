@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How ARTEX illustrates the shift from a human operating tools to an agent acting on feedback, and what that changes for defenders.">
+<title>ARTEX: When AI goes from giving advice to taking action · Engineering Notes</title>
+<link rel="canonical" href="https://yossibh.github.io/writing/artex/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;background:#0a0e12;color:#d7e1ea;font-family:system-ui,sans-serif;line-height:1.65}
+body{margin:0}main{max-width:720px;margin:auto;padding:28px 20px 64px}nav,.label{font-family:ui-monospace,monospace;font-size:.87rem}.label,figcaption{color:#a6b5c4}
+h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(2.05rem,6vw,3.25rem);margin:.3em 0 .5em}h2{margin:1.6em 0 .45em;font-size:1.43rem}h3{margin:0 0 .35rem;font-size:1rem;color:#8ae5c1}
+.lede{font-size:1.14rem}a{color:#70e0b4;text-underline-offset:.2em}a:focus-visible{outline:2px solid #70e0b4;outline-offset:4px}
+figure{margin:1.5rem 0}figcaption{font-size:.9rem;margin:.55rem 0 0}
+.lanes,.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.65rem}
+.lanes>div,.access>span,aside{padding:1rem;border:1px solid #2c4051;border-radius:.55rem;background:#111820}
+.lanes p{font-size:.94rem;margin:0}.access>span{display:grid;place-items:center;text-align:center}.access .gate{border-color:#70e0b4}aside{margin-top:2rem}</style>
+</head>
+<body>
+<main>
+<nav aria-label="Site navigation"><a href="/writing/#notes-heading">← Engineering Notes</a></nav>
+<article>
+<header>
+<p class="label">Engineering Notes · <time datetime="2026-12-15">December 15, 2026</time></p>
+<h1>ARTEX: When AI goes from giving advice to taking action</h1>
+</header>
+<p class="lede">Ask a chatbot why a website is down and it might suggest checking the logs. An agent with read-only access can check them, notice that the errors started after a deployment, and decide to look up the release. The difference is who takes the next step. ARTEX shows why that same shift matters when someone misuses the tools.</p>
+<h2>What ARTEX is</h2>
+<p>ARTEX is an AI-driven penetration-testing framework that Microsoft has seen abused in real attacks. A framework is the software around the language model: it keeps track of what happened and connects the model's decisions to tools. ARTEX is mainly aimed at websites and APIs, but it isn't confined to a browser. Microsoft also describes network and command-line capabilities. Which actions are possible depends on the tools and access available to the system. <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">Microsoft Threat Intelligence, November 25, 2026</a>.</p>
+<figure>
+<div class="lanes">
+<div><h3>Chatbot</h3><p>AI suggests a check <span aria-hidden="true">→</span> a person runs it <span aria-hidden="true">→</span> the person decides what's next</p></div>
+<div><h3>Script</h3><p>A check runs <span aria-hidden="true">→</span> the code follows a rule written in advance</p></div>
+<div><h3>Tool-using agent</h3><p>AI chooses a permitted check <span aria-hidden="true">→</span> the tool returns a result <span aria-hidden="true">↻</span> AI uses it to choose the next check</p></div>
+</div>
+<figcaption>Three ways to troubleshoot the same outage. The agent keeps the feedback loop moving without waiting for a person at every step.</figcaption>
+</figure>
+<h2>What changed for defenders</h2>
+<p>Automation already ran tools quickly. What's different here is that the system can adapt its next action to what it just learned, without a person choosing every branch. Microsoft says ARTEX relies on existing techniques. Its significance is in how quickly it can string actions together and adjust, leaving defenders less time to contain a problem.</p>
+<h2>A real example: the SerDia updater</h2>
+<p>In December 2026, a compromised update channel for industrial engine diagnostic software delivered credential-stealing code. Microsoft observed seven revisions of the collection script in under two hours. Its investigators assessed that an agentic offensive framework was involved, possibly an ARTEX derivative. That is an assessment, not proof that ARTEX itself, or any particular model, ran the operation. <a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/">Microsoft's SerDia investigation, December 14, 2026</a>.</p>
+<p>The practical consequence doesn't depend on settling that attribution. Disabling a compromised updater and isolating affected devices can stop further execution, but neither action revokes an exposed sign-in session. Investigate credential exposure separately and revoke sessions or replace secrets where warranted. See the <a href="/writing/briefs/#serdia-updater-credential-exposure">SerDia incident brief</a>.</p>
+<aside><strong>Engineering takeaway:</strong> A capable model can choose what to ask a tool to do. Keep the decision about what the tool is allowed to do outside the model. For the other half of that distinction, see <a href="/writing/abliteration/">Abliteration and model refusals</a>.</aside>
+</article>
+</main>
+</body>
+</html>
