@@ -32,6 +32,13 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="serdia-updater-credential-exposure">
+      <time datetime="2026-12-15">December 15, 2026</time>
+      <h2><a href="#serdia-updater-credential-exposure">A compromised software updater can put credentials at risk long after cleanup</a></h2>
+      <p>On December 14, Microsoft reported that the official updater for DEUTZ’s SerDia engine diagnostic tool delivered malware designed to steal credentials at hundreds of organizations. Microsoft assessed that AI-assisted tooling helped automate the operation, but rapid script revisions alone don’t establish how much the AI did or what was stolen.</p>
+      <p>The practical difference from a routine software cleanup: even after a device is rebuilt, a stolen Git key or browser session can still grant access elsewhere. If a device ran the affected update, isolate it and identify which credentials were accessible there. Revoke potentially exposed sessions, replace affected keys from a clean device, and check for use in cloud and source-control logs.</p>
+      <p>Source: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/#mitigation-protection-and-response-recommendations">Microsoft’s investigation and response guidance</a></p>
+    </article>
     <article id="cloudflare-post-quantum-login">
       <time datetime="2026-12-14">December 14, 2026</time>
       <h2><a href="#cloudflare-post-quantum-login">Cloudflare can now require post-quantum key exchange on login requests</a></h2>
