@@ -57,8 +57,6 @@ video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#05090c;
 @media(max-width:37rem){.trace-grid{grid-template-columns:1fr}}
 .video-wrap figcaption{margin-top:0}
 .video-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.7rem 0 0}
-.video-actions button{padding:.45em .75em;border:1px solid #70e0b4;border-radius:.4rem;background:#141f2a;color:#edf5fb;cursor:pointer;font:inherit}
-.video-actions button:focus-visible{outline:2px solid #70e0b4;outline-offset:3px}
 .video-status:empty{display:none}
 .video-status{margin:.6rem 0 0}
 .x-player iframe{max-width:100%}
@@ -84,7 +82,7 @@ video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#05090c;
 <p>On December 16, Intelligence (DesignArena) reported that <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> put the correct four-digit test PIN in its top ten suggestions in four of five clips. The video identifies these as randomly generated codes entered on the team's own phone.</p>
 <figure class="video-wrap" id="pin-demo">
 <figcaption id="pin-demo-caption">DesignArena shows five clips and its reported guess rankings, including one miss.</figcaption>
-<p class="video-actions"><button type="button" data-load-x="pin-demo" hidden>Load video on this page</button> <a href="https://x.com/Intelligence_ai/status/2132995321836052915">Watch on X</a></p>
+<p class="video-actions"><a href="https://x.com/Intelligence_ai/status/2132995321836052915">Watch on X</a></p>
 <p class="note video-status" role="status"></p>
 <div class="x-player" aria-describedby="pin-demo-caption" data-post="https://x.com/Intelligence_ai/status/2132995321836052915"></div>
 </figure>
@@ -95,7 +93,7 @@ video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#05090c;
 <p>On December 15, Thijs Simonian reported that Astra reconstructed four items from an overhead scan after cross-cut shredding, in about 20 minutes and without being told what the items were or how many there were. The edited clip shows the shredding, scanning, and four reconstructed outputs.</p>
 <figure class="video-wrap" id="paper-demo">
 <figcaption id="paper-demo-caption">Simonian shows four reconstructed items. The clip is not a continuous record of the run.</figcaption>
-<p class="video-actions"><button type="button" data-load-x="paper-demo" hidden>Load video on this page</button> <a href="https://x.com/thijs/status/2132926162313920640">Watch on X</a></p>
+<p class="video-actions"><a href="https://x.com/thijs/status/2132926162313920640">Watch on X</a></p>
 <p class="note video-status" role="status"></p>
 <div class="x-player" aria-describedby="paper-demo-caption" data-post="https://x.com/thijs/status/2132926162313920640"></div>
 </figure>
@@ -130,28 +128,36 @@ video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#05090c;
     });
     return widget;
   }
-  document.querySelectorAll("[data-load-x]").forEach(button => {
-    button.hidden = false;
-    button.addEventListener("click", async () => {
-      const figure = document.getElementById(button.dataset.loadX);
-      const mount = figure.querySelector(".x-player");
-      const status = figure.querySelector(".video-status");
-      button.disabled = true;
-      status.textContent = "Loading the X player…";
-      try {
-        const api = await getWidget();
-        const id = new URL(mount.dataset.post).pathname.split("/").pop();
-        const rendered = await Promise.race([
-          api.widgets.createTweet(id, mount, {theme:"dark", dnt:true, conversation:"none"}),
-          new Promise((_, reject) => setTimeout(() => reject(new Error("X post timed out")), 10000))
-        ]);
-        if (!rendered) throw new Error("X post unavailable");
-        status.textContent = "";
-      } catch {
-        status.textContent = "The embedded player didn’t load. Use Watch on X to open the original video.";
+  async function loadVideo(figure) {
+    const mount = figure.querySelector(".x-player");
+    const status = figure.querySelector(".video-status");
+    status.textContent = "Loading the X player…";
+    try {
+      const api = await getWidget();
+      const id = new URL(mount.dataset.post).pathname.split("/").pop();
+      const rendered = await Promise.race([
+        api.widgets.createTweet(id, mount, {theme:"dark", dnt:true, conversation:"none"}),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("X post timed out")), 10000))
+      ]);
+      if (!rendered) throw new Error("X post unavailable");
+      status.textContent = "";
+    } catch {
+      status.textContent = "The embedded player didn’t load. Use Watch on X to open the original video.";
+    }
+  }
+  const figures = document.querySelectorAll(".video-wrap");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        loadVideo(entry.target);
       }
-    }, {once:true});
-  });
+    }, {rootMargin:"220px 0px"});
+    figures.forEach(figure => observer.observe(figure));
+  } else {
+    figures.forEach(loadVideo);
+  }
 })();
 </script>
 </body></html>
