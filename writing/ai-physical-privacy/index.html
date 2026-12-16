@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When AI makes everyday privacy measures easier to defeat · Engineering Notes</title>
+<meta name="description" content="Two GPT-6.3 Astra demonstrations show why camera footage and discarded paper deserve a fresh look in security reviews.">
+<link rel="canonical" href="https://yossibh.github.io/writing/ai-physical-privacy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;background:#0a0e12;color:#d7e1ea;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-inline-size:46rem;margin-inline:auto;padding:clamp(1.25rem,4vw,2.5rem) clamp(1.125rem,5vw,2rem) 4rem}
+article{font-size:1.0625rem;line-height:1.7;overflow-wrap:anywhere}
+article header{margin-block:2rem 1.5rem}
+nav,.label{font-family:ui-monospace,monospace;font-size:.875rem}
+.label,figcaption{color:#a6b5c4}
+h1,h2,h3{color:#edf5fb;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.875rem,5.6vw,2.75rem);margin:.4rem 0 0}
+h2{font-size:1.38rem;margin:2.25rem 0 .75rem}
+h3{font-size:1rem;margin:0 0 .45rem;color:#8ae5c1}
+p,ul{margin:0 0 1.125rem;max-inline-size:65ch}
+li+li{margin-top:.55rem}
+.lede{font-size:1.15em;color:#edf5fb}
+a{color:#70e0b4;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid #70e0b4;outline-offset:4px}
+figure{margin:1.5rem 0 1.75rem}
+figcaption{font-size:.9rem;margin-top:.65rem}
+.lanes,.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.65rem}
+.lanes>div,.access>span,aside{padding:1rem;border:1px solid #2c4051;border-radius:.55rem;background:#111820}
+.lanes p{font-size:.95rem;margin:0}
+.access>span{display:grid;place-items:center;text-align:center}
+.access .gate{border-color:#70e0b4}
+aside{margin:1.75rem 0 0}
+aside p:last-child{margin-bottom:0}
+
+.pdf-figure{padding:clamp(.8rem,3vw,1.2rem);border:1px solid #2c4051;border-radius:.7rem;background:#101923}
+.pdf-figure figcaption{margin-top:.85rem}
+.pdf-flow{color:#a4e5d3;font-size:.95rem}
+.pdf-comparison{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.vector-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:.85rem}
+.vector-layout svg{width:100%;max-width:29rem;height:auto;display:block;margin:auto}
+.vector-key{margin:0;padding-left:1.3rem;font-size:.92rem}
+.vector-key strong{color:#edf5fb}
+@media(max-width:34rem){.vector-layout{grid-template-columns:1fr}}
+
+.note{color:#a6b5c4;font-size:.94rem}
+.video-wrap,.trace-map{border:1px solid #2c4051;border-radius:.7rem;padding:clamp(.75rem,3vw,1.1rem);background:#101923}
+video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#05090c;border-radius:.4rem}
+.trace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none;margin:0;padding:0;max-inline-size:none;counter-reset:steps}
+.trace-grid li{counter-increment:steps;margin:0;padding:.85rem;border:1px solid #32485a;border-radius:.55rem;background:#141f2a}
+.trace-grid li::before{content:"0" counter(steps);display:block;font:700 .85rem ui-monospace,monospace;color:#8ae5c1;margin-bottom:.5rem}
+.trace-grid p{margin:0;font-size:.95rem}
+.trace-grid b{color:#edf5fb}
+.trace-grid h3{margin-bottom:.6rem}
+@media(max-width:37rem){.trace-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="/writing/#notes-heading">← Engineering Notes</a></nav>
+<article>
+<header><p class="label">Engineering Notes · <time datetime="2026-12-16">December 16, 2026</time></p><h1>When AI makes everyday privacy measures easier to defeat</h1></header>
+<p class="lede">A hidden screen can still leave visible hand movements. Shredded paper can still contain readable text. General-purpose AI may make those traces cheaper to interpret, weakening protections that worked partly because reconstructing the original information took specialist effort.</p>
+
+<figure class="trace-map" id="threat-shift">
+<ol class="trace-grid">
+<li><h3>What the control hides</h3><p>A phone screen is out of view. A document is no longer intact.</p></li>
+<li><h3>What remains visible</h3><p>The hand still moves. The paper fragments still carry marks.</p></li>
+<li><h3>What AI can change</h3><p>A model that can work with images and text may reduce the skill and time needed to make sense of those traces.</p></li>
+</ol>
+<figcaption><b>Design implication:</b> Protect access to the residual evidence. The diagram shows a change in effort, not a measured success rate.</figcaption>
+</figure>
+
+<h2>A hidden phone screen still leaves a side channel</h2>
+<p>A <strong>side channel</strong> is an indirect clue about a secret. Here, the visible movement is the clue; the phone’s display is out of view.</p>
+<p>On December 16, Intelligence (DesignArena) reported that <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> put the correct four-digit test PIN in its top ten suggestions in four of five clips. The video identifies these as randomly generated codes entered on the team's own phone.</p>
+<figure class="video-wrap" id="pin-demo">
+<video controls playsinline preload="none" width="640" height="360" aria-label="DesignArena’s hidden-screen PIN demonstration" aria-describedby="pin-demo-caption"><source src="https://video.twimg.com/amplify_video/2132995235936628736/vid/avc1/640x360/dDXoF559X5aA1mea.mp4" type="video/mp4">Your browser cannot play the inline video.</video>
+<figcaption id="pin-demo-caption">DesignArena shows five clips and its reported guess rankings, including one miss. <a href="https://x.com/Intelligence_ai/status/2132995321836052915">Watch the original post on X</a>.</figcaption>
+</figure>
+<p>The result is about <strong>ranking guesses</strong>, not getting into a phone. It does not show that the device accepted ten attempts or was ever unlocked by the model. Five clips from a single setup also tell us little about other users, devices, or recording conditions.</p>
+<p>This leakage predates general-purpose AI. An <a href="https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security/2019/12/stealing">IEEE study of smartphone typing</a> reported inference from hand movements without seeing the screen. A <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/cardaioli">2022 USENIX study</a> reported identifying 30% of five-digit ATM PINs within three guesses in its covered-hand experiment. Those results used different conditions; they are evidence of the underlying leak, not a benchmark for Astra.</p>
+
+<h2>Shredded paper can still carry recoverable information</h2>
+<p>On December 15, Thijs Simonian reported that Astra reconstructed four items from an overhead scan after cross-cut shredding, in about 20 minutes and without being told what the items were or how many there were. The edited clip shows the shredding, scanning, and four reconstructed outputs.</p>
+<figure class="video-wrap" id="paper-demo">
+<video controls playsinline preload="none" width="640" height="360" aria-label="Thijs Simonian’s shredded-paper demonstration" aria-describedby="paper-demo-caption"><source src="https://video.twimg.com/amplify_video/2132926060530675712/vid/avc1/640x360/0vGFOMA2TaNjrGbj.mp4" type="video/mp4">Your browser cannot play the inline video.</video>
+<figcaption id="paper-demo-caption">Simonian shows four reconstructed items. The clip is not a continuous record of the run. <a href="https://x.com/thijs/status/2132926162313920640">Watch the original post on X</a>.</figcaption>
+</figure>
+<p>The video does not establish that every word and fragment matched the originals, that the timing includes preparation and scanning, or that the result applies to other shred sizes or disposal conditions. A plausible-looking page is not proof of an exact reconstruction.</p>
+<p>The <a href="https://www.esd.whs.mil/Portals/54/Documents/FOID/Reading%20Room/DARPA/15-F-0059_SHREDDER_NEWS_RELEASE.pdf">2011 DARPA Shredder Challenge</a> offers a useful baseline for effort: the winning team spent nearly 600 person-hours on its own algorithms and puzzles involving more than 10,000 pieces. The inputs and scoring were different, so 600 hours versus 20 minutes is <strong>not</strong> a measured AI speedup.</p>
+
+<h2>Threat models need to price in cheaper inference</h2>
+<p><strong>Multimodal AI</strong> can work with different kinds of input, such as images and text. The change is that a general-purpose tool may now do some of the interpretation that once required custom software or specialist labor. Neither demonstration breaks encryption. Both challenge a practical assumption: that enough clues can remain visible because someone is unlikely to spend the effort to combine them.</p>
+<p>The sensible response is to reduce what an observer can collect, and limit what they could do with a recovered secret.</p>
+<ul>
+<li><strong>Physical security and recording:</strong> Review what meeting recordings, support videos, and cameras can see around credential entry and sensitive work. Frame or mask recordings to exclude the interaction itself, not just the display. Restrict access and retention for sensitive footage.</li>
+<li><strong>Authentication:</strong> Keep device retry limits in place and use longer, non-reused device passcodes where practical. For enterprise accounts, prefer <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/">phishing-resistant authentication</a> such as passkeys where supported. A passkey protects the sign-in flow; it does not eliminate the risk attached to a device's local unlock code.</li>
+<li><strong>Information disposal:</strong> Match the destruction method to the sensitivity of the material, secure waste before and after shredding, and verify how a vendor handles it. Use your applicable destruction requirements; the <a href="https://www.nsa.gov/Resources/NSA-Classified-Materiel-Conversion-CMC/">NSA’s evaluated equipment program</a> is an example of setting a higher bar for classified material, not a universal office requirement.</li>
+<li><strong>Security reviews:</strong> Inventory the traces a control leaves behind and who can access them. When evaluating risk, use synthetic fixtures, vary the conditions, and distinguish partial disclosure from exact recovery. Record what still holds if analysis becomes cheap.</li>
+</ul>
+<aside><p><strong>Evidence check:</strong> The original posts and footage support what the creators reported. The outcome rates, timing, and claims of complete recovery have not been independently replicated in this article.</p></aside>
+</article></main></body></html>
