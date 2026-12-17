@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="vet-agent-package-installs-before-they-run">
+      <time datetime="2026-12-17">December 17, 2026</time>
+      <h2><a href="#vet-agent-package-installs-before-they-run">Check what coding agents install before it runs</a></h2>
+      <p>A coding agent can install a Python package before anyone reviews its changes. That matters because installation can run code, and the risky package may be one pulled in indirectly. A scanner that runs only at pull-request time is too late for that step.</p>
+      <p>In a December 14 preprint, researchers put a rule-based check in front of package installation. In their benchmark, it stopped every risky install the tested agents attempted through the monitored path; Claude Code’s auto mode stopped 9–13% with the two models tested. The check also raised false alarms in 14 of 252 guarded runs, and it did not cover installs launched inside scripts.</p>
+      <p>Treat package installation as a separate permission. Route it through a check the agent cannot bypass, and run agent shells without production secrets.</p>
+      <p>Source: <a href="https://arxiv.org/abs/2612.23238">Vetting What AI Coding Agents Install (preprint)</a></p>
+    </article>
     <article id="ai-agent-audit-logs-outside-workspace">
       <time datetime="2026-12-16">December 16, 2026</time>
       <h2><a href="#ai-agent-audit-logs-outside-workspace">Keep AI agent audit logs outside the agent’s control</a></h2>
