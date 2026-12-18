@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="oauth-partner-issues-api-token">
+      <time datetime="2026-12-18">December 18, 2026</time>
+      <h2><a href="#oauth-partner-issues-api-token">For an AI agent calling a partner’s API, let the partner issue the token</a></h2>
+      <p>An incident assistant may need to read a partner’s service status. Your company can authorize it to ask. The partner still decides what it can do.</p>
+      <p>RFC 10092, announced December 16 as an IETF Proposed Standard, describes how to make that handoff. Your authorization server issues a signed grant, a statement the partner can verify. The assistant sends the grant to the partner’s authorization server, not the API. If the two organizations have configured trust and the request meets the partner’s policy, the partner issues its own access token. The API checks what that token permits, such as reading an incident but not closing it.</p>
+      <p>This gives teams a common design to evaluate, not a guarantee that their agent platform or identity provider supports it.</p>
+      <p>Sources: <a href="https://www.rfc-editor.org/rfc/rfc10092.html#section-2">RFC 10092</a> and the <a href="https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-10.7">IETF draft on applying it to agents</a>. Related: <a href="../abliteration/">Why AI refusals are not access controls</a>.</p>
+    </article>
     <article id="vet-agent-package-installs-before-they-run">
       <time datetime="2026-12-17">December 17, 2026</time>
       <h2><a href="#vet-agent-package-installs-before-they-run">Check what coding agents install before it runs</a></h2>
