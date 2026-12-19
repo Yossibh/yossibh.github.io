@@ -32,6 +32,13 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="microsoft-hybrid-cryptography-2027">
+      <time datetime="2026-12-19">December 19, 2026</time>
+      <h2><a href="#microsoft-hybrid-cryptography-2027">Microsoft moves its hybrid cryptography target from 2029 to 2027</a></h2>
+      <p>On December 18, Microsoft moved its target for critical products and services to the end of 2027. Hybrid cryptography combines a conventional method with one designed to resist quantum attacks. This is a rollout target, not a claim that every service has switched. Microsoft says more detail is due in late January.</p>
+      <p>For an application behind Azure Front Door, inventory the browser-to-proxy connection and the proxy-to-server connection separately. Record what each connection actually negotiates to establish its encryption keys, and track the certificates that authenticate each endpoint separately. A hybrid result on the first connection doesn’t tell you what the second used. The <a href="https://yossibh.github.io/tls-two-hop-lab/">Two Hop TLS Lab</a> shows this with two local connections.</p>
+      <p>Sources: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/">Microsoft’s December 18 announcement</a> · <a href="https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy">Azure Front Door documentation</a></p>
+    </article>
     <article id="oauth-partner-issues-api-token">
       <time datetime="2026-12-18">December 18, 2026</time>
       <h2><a href="#oauth-partner-issues-api-token">For an AI agent calling a partner’s API, let the partner issue the token</a></h2>
@@ -68,6 +75,7 @@
       <p>Since August, Cloudflare customers could see in their logs how a browser and Cloudflare agreed on a secret to encrypt an HTTPS connection. As of December 11, Cloudflare can use that result in a rule: for example, let people browse the site but block <code>/login</code> unless their connection combined a conventional key exchange with one designed to resist quantum attacks.</p>
       <p>Check your login traffic before blocking. A conventional result says what the connection used, not what the browser supports. The rule runs after the connection is set up, so it can reject a request but cannot change the encryption that was negotiated. It also tells you nothing about the separate connection from Cloudflare to your server.</p>
       <p>Sources: <a href="https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/">December Rules release</a> · <a href="https://developers.cloudflare.com/logs/changelog/logs/">August Logs release</a></p>
+      <p>Try it: the <a href="https://yossibh.github.io/tls-two-hop-lab/">Two Hop TLS Lab</a> changes the connection to the server while holding the client-facing connection fixed.</p>
     </article>
     <article id="vite-dev-server-exploited">
       <time datetime="2026-12-13">December 13, 2026</time>
