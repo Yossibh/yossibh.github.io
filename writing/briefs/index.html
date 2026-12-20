@@ -32,6 +32,13 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="attribute-agent-requests-behind-shared-credentials">
+      <time datetime="2026-12-20">December 20, 2026</time>
+      <h2><a href="#attribute-agent-requests-behind-shared-credentials">A shared API account can hide which AI agent made the request</a></h2>
+      <p>On December 17, Palo Alto Networks announced plans to acquire Clutch Security, which maps AI agents to the accounts they use. The deal and the announced integration are not complete. The immediate engineering question is what your logs can already prove.</p>
+      <p>Suppose two agents read the same incident through a tool that uses one shared service account. The API can correctly allow both reads yet log the same identity for each. Have the gateway record the authenticated agent and a request ID it generates, then pass that ID to the API and log it there too. If there isn’t exactly one matching gateway entry, leave the agent unknown. That’s a separate check from <a href="#oauth-partner-issues-api-token">who grants API access</a>.</p>
+      <p>Sources: <a href="https://paloaltonetworks.gcs-web.com/news-releases/news-release-details/palo-alto-networks-acquire-clutch-security-discover-and-secure">Palo Alto Networks announcement</a> · <a href="https://learn.microsoft.com/en-us/entra/agent-id/faq#how-do-i-identify-agent-identities-in-microsoft-graph-activity-logs">Microsoft Graph logging example</a></p>
+    </article>
     <article id="microsoft-hybrid-cryptography-2027">
       <time datetime="2026-12-19">December 19, 2026</time>
       <h2><a href="#microsoft-hybrid-cryptography-2027">Microsoft moves its hybrid cryptography target from 2029 to 2027</a></h2>
