@@ -32,6 +32,20 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="agent-skills-leaderboard-trust">
+      <time datetime="2026-12-22">December 22, 2026</time>
+      <h2><a href="#agent-skills-leaderboard-trust">Popular AI agent skills can be malicious: thousands of fake listings found</a></h2>
+      <p>On December 21, JFrog reported thousands of malicious skills in the public skills.sh directory. A skill packages instructions and sometimes scripts that a coding agent can use to perform a task. Researchers found listings that directed agents to run code designed to steal Windows users’ credentials and browser sessions. The campaign inflated apparent popularity; the displayed installation counts are not evidence of that many compromises.</p>
+      <p>Unlike a conventional package, even a skill containing only text can instruct an agent to download or execute new code. Review the instructions as well as any bundled files. Approve specific source repositories and revisions, restrict execution permissions, and keep secrets out of untrusted agent environments. A high ranking is not a security review.</p>
+      <p>Sources: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog’s December 21 investigation</a> · <a href="https://agentskills.io/home">Agent Skills specification overview</a>. Related: <a href="#vet-agent-package-installs-before-they-run">Vet what coding agents install</a>.</p>
+    </article>
+    <article id="gpt-62-cyber-binary-patching">
+      <time datetime="2026-12-22">December 22, 2026</time>
+      <h2><a href="#gpt-62-cyber-binary-patching">GPT-6.2 Cyber can help patch software without the source code</a></h2>
+      <p>On December 21, OpenAI introduced GPT-6.2 Cyber, a variant trained specifically for security research. In a reported test, it modified a router’s firmware (the compiled software running on the device) and verified on the hardware that the original attack no longer worked. Normally engineers fix the source code and rebuild it; modifying compiled software could help when a vendor has stopped supporting a product.</p>
+      <p>That is a vendor-reported demonstration, not proof that the patch is safe under all conditions. For a legacy device, evaluate fixes on spare hardware, test normal operation and recovery, and retain a rollback path. Production deployment still requires independent engineering review. Access to this model is currently restricted to approved organizations in OpenAI’s Daybreak Red program.</p>
+      <p>Sources: <a href="https://openai.com/index/introducing-gpt-6-2-cyber/">OpenAI’s December 21 announcement</a> · <a href="https://deploymentsafety.openai.com/gpt-6-2-cyber">Model evaluation and access requirements</a>.</p>
+    </article>
     <article id="git-mcp-repository-trust">
       <time datetime="2026-12-21">December 21, 2026</time>
       <h2><a href="#git-mcp-repository-trust">The Git MCP server assumes you trust the checkout it opens</a></h2>
