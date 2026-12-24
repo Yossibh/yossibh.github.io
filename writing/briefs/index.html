@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="soc-agent-check-response-target">
+      <time datetime="2026-12-24">December 24, 2026</time>
+      <h2><a href="#soc-agent-check-response-target">Before an AI security agent isolates a computer, verify the target</a></h2>
+      <p>An AI assistant in a security operations center (SOC) may have permission to isolate compromised computers. But attacker-written text in a log can persuade it to isolate an unrelated machine. Checking which tools the agent may use is not enough.</p>
+      <p>In a December 21 preprint, researchers tested a separate software check that required trusted case evidence for the agent’s proposed action. With Qwen3.5 9B, 91 of 135 simulated attacks succeeded without the defense, 73 succeeded when instructions warned the model about untrusted text, and none succeeded with the external check. A policy querying the security system directly matched its detections on recorded runs.</p>
+      <p>These results assume the evidence fields are trustworthy. In production, even structured log fields can contain attacker-controlled values. Before automatic containment, verify that evidence connects the specific computer to the incident, recheck changing verdicts and approvals, and test legitimate responses too.</p>
+      <p>Source: <a href="https://arxiv.org/abs/2612.34533">Provenance-Grounded Runtime Enforcement (December 21 preprint)</a>. Related: <a href="#human-approval-check-review-artifact">Bind approval to what was actually reviewed</a>.</p>
+    </article>
     <article id="human-approval-check-review-artifact">
       <time datetime="2026-12-23">December 23, 2026</time>
       <h2><a href="#human-approval-check-review-artifact">Human approval can miss AI-driven changes to critical data</a></h2>
