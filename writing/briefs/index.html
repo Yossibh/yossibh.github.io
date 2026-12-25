@@ -32,6 +32,22 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="diamond-waveguide-quantum-link">
+      <time datetime="2026-12-25">December 25, 2026</time>
+      <h2><a href="#diamond-waveguide-quantum-link">A quantum network link without individually tuned optical cavities</a></h2>
+      <p>On December 24, Delft’s QuTech announced a result published in Science: two independently controlled qubits on opposite sides of a diamond chip were entangled. Entanglement is a shared quantum state that can provide correlations unavailable to ordinary independent bits. Each qubit emits light; measuring the photons together can establish that their source qubits are entangled.</p>
+      <p>Earlier chip-integrated demonstrations used tiny light-trapping structures called optical cavities, which require precise fabrication and tuning. This experiment instead used broadband waveguides, channels that guide light across a range of wavelengths. The team reports a 99% yield for the fabricated waveguide structures.</p>
+      <p>That is a manufacturing result, not a 99% entanglement success rate. The July preprint reports 73% state fidelity (closeness to the desired quantum state). The projected thousand entangled pairs per second over city-scale distances remains a goal, not a measured network throughput.</p>
+      <p>Sources: <a href="https://qutech.nl/2026/12/24/quantum-network-link-on-chip-qubits/">QuTech (December 24)</a> · <a href="https://doi.org/10.1126/science.aej9605">Science paper</a> · <a href="https://arxiv.org/abs/2607.12002">July preprint, sections IV–V</a>.</p>
+    </article>
+    <article id="validate-exact-ai-model-bytes">
+      <time datetime="2026-12-25">December 25, 2026</time>
+      <h2><a href="#validate-exact-ai-model-bytes">Validate the exact model file you load, not just its extension</a></h2>
+      <p>On December 23, JFrog reported more than 40 Hugging Face repositories containing artifacts designed to probe AI model-loading infrastructure. The researchers did not establish that the suspected target was compromised.</p>
+      <p>Model weights are numerical parameters. SafeTensors is a format designed to store arrays of numbers without executing code; older Python pickle files can execute code when loaded. A filename ending in <code>.safetensors</code> is not proof of the file's actual format. Nor does a scan of one revision establish the safety of a later revision.</p>
+      <p>For model ingestion, pin an immutable revision, validate and hash the downloaded content, then load those exact bytes with a strict data-only parser. Reject unsupported formats rather than silently falling back to pickle. Run ingestion in an isolated, resource-limited environment without production credentials.</p>
+      <p>Sources: <a href="https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/">JFrog investigation</a> · <a href="https://huggingface.co/docs/safetensors/en/index">SafeTensors documentation</a>. Related: <a href="#vet-agent-package-installs-before-they-run">Check what coding agents install</a>.</p>
+    </article>
     <article id="soc-agent-check-response-target">
       <time datetime="2026-12-24">December 24, 2026</time>
       <h2><a href="#soc-agent-check-response-target">Before an AI security agent isolates a computer, verify the target</a></h2>
