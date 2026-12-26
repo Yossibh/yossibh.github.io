@@ -32,6 +32,22 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="pqc-inventory-prove-dismissal">
+      <time datetime="2026-12-26">December 26, 2026</time>
+      <h2><a href="#pqc-inventory-prove-dismissal">Before dismissing a quantum-vulnerable code finding, check the source</a></h2>
+      <p>To migrate to encryption that resists quantum computers, engineers must first find relevant code. A scanner may flag RSA, an older public-key algorithm, even when the term is just in a comment. Can an AI reviewer safely dismiss such findings?</p>
+      <p>A December 24 preprint tested SOVA-Q, a method that allows AI to recommend dismissal but requires a separate program to verify the relevant source-code property. Of 298 labeled relevant code occurrences, it retained 297 for review; a single AI reviewer retained 264.</p>
+      <p>Rules without AI also retained 297. The model’s advantage was providing more explicit classifications, not finding more of these cases. The combined method still left 544 of 602 candidates for review and was tested on a selected dataset. For a migration inventory, keep unknown findings open and require verifiable source evidence before closing them.</p>
+      <p>Source: <a href="https://arxiv.org/html/2612.40263v1">SOVA-Q preprint, Table II and limitations (December 24)</a>. Related: <a href="#microsoft-hybrid-cryptography-2027">Microsoft’s accelerated cryptography migration</a>.</p>
+    </article>
+    <article id="scitt-receipt-is-not-release-trust">
+      <time datetime="2026-12-26">December 26, 2026</time>
+      <h2><a href="#scitt-receipt-is-not-release-trust">A software transparency receipt proves registration, not release safety</a></h2>
+      <p>Published December 23, RFC 10103 standardizes an HTTP interface for SCITT, an architecture for recording signed claims about software supply chains. A publisher can register a signed release fingerprint and obtain a cryptographic receipt showing that the statement was included in a tamper-evident log. An accepted request (HTTP 202) may still be pending; retrieve and verify the completed receipt.</p>
+      <p>The distinction matters: on December 24, researchers confirmed that a leaked Adoptium marketplace signing key was used to sign altered download metadata. The key used to sign Temurin release binaries was separate.</p>
+      <p>A valid log receipt does not prove a claim is true or the issuer trustworthy. Deployment checks should verify the exact artifact’s fingerprint, its authorized signer and the receipt from a trusted transparency service. A log is additional evidence, not a replacement for release verification.</p>
+      <p>Sources: <a href="https://www.rfc-editor.org/rfc/rfc10103.html">RFC 10103</a> · <a href="https://www.rfc-editor.org/rfc/rfc9943.html#section-9.2">SCITT statement accuracy</a> · <a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin">StepSecurity investigation</a>.</p>
+    </article>
     <article id="diamond-waveguide-quantum-link">
       <time datetime="2026-12-25">December 25, 2026</time>
       <h2><a href="#diamond-waveguide-quantum-link">A quantum network link without individually tuned optical cavities</a></h2>
