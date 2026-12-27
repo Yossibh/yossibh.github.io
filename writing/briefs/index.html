@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="coding-agent-specific-security-checks">
+      <time datetime="2026-12-27">December 27, 2026</time>
+      <h2><a href="#coding-agent-specific-security-checks">Coding agents need specific security checks, not just security reminders</a></h2>
+      <p>A coding agent may forget to check that a caller owns an account before returning its details. A December 24 preprint tested an AI reviewer that reads nearby code before an edit and identifies untrusted inputs, required protections and legitimate inputs that must still work. It can also recommend no additional check.</p>
+      <p>Across 138 selected function-level fixes, the share of Haiku implementations rated secure by an AI judge rose from 51.9% with a generic reminder to 66.7%. Explicitly reminding it to follow existing repository checks achieved 63.5%. On 118 functions needing no fix, always-on advice preserved behavior in only 16.9% of runs; selective advice achieved 33.5%, close to the generic reminder’s 34.2%.</p>
+      <p>The approach did not improve security on a separate whole-feature benchmark. Specify concrete security requirements and independently test that forbidden requests fail and legitimate requests still succeed.</p>
+      <p>Source: <a href="https://arxiv.org/html/2612.40693v1">Code-Site Threat Obligations preprint, Tables III–IV and limitations (December 24)</a>.</p>
+    </article>
     <article id="pqc-inventory-prove-dismissal">
       <time datetime="2026-12-26">December 26, 2026</time>
       <h2><a href="#pqc-inventory-prove-dismissal">Before dismissing a quantum-vulnerable code finding, check the source</a></h2>
