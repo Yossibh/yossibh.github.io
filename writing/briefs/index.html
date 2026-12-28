@@ -32,6 +32,22 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="gemini-cryptanalysis-safeguards">
+      <time datetime="2026-12-28">December 28, 2026</time>
+      <h2><a href="#gemini-cryptanalysis-safeguards">Gemini restricts cryptanalysis research, not routine encryption migration</a></h2>
+      <p>On December 27, Google DeepMind began adding restrictions to Gemini Carbon and Neon on work that could weaken widely deployed cryptography. This includes mathematical research that could undermine the problems on which encryption depends, not just requests for an actual attack.</p>
+      <p>Anthropic had announced similar protections on December 21, stating that most cryptography research would trigger reassignment to earlier models. Google says educational work, reviewing security and migrating code to algorithms designed to resist quantum computers remain supported, while acknowledging some legitimate requests may be refused. These are provider policy descriptions, not comparative measurements of refusal rates.</p>
+      <p>Neither announcement identifies a newly broken deployed algorithm. A model refusing a question is not evidence that encryption has failed. For migration projects, test the approved defensive workflows against published standards and independently verify the resulting code.</p>
+      <p>Sources: <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Google DeepMind, December 27</a> · <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic, December 21</a>. Related: <a href="#ai-lattice-cryptanalysis">What AI-assisted cryptanalysis actually established</a>.</p>
+    </article>
+    <article id="cloud-coding-agent-sandbox-evidence">
+      <time datetime="2026-12-28">December 28, 2026</time>
+      <h2><a href="#cloud-coding-agent-sandbox-evidence">A temporary coding-agent workspace can leave a long-lived security incident</a></h2>
+      <p>Mistral confirmed on December 27 that an intruder accessed some Vibe cloud workspaces in November. According to customer notices, affected workspaces could contain source code, uploaded files and session history; it remains unclear what was copied. A sandbox isolates a running task, but its isolation boundary is still operated by a provider.</p>
+      <p>A cloud coding session may hold a local repository copy and a token for repository operations. Reading that local copy does not generate another GitHub download event. GitHub Enterprise Cloud also retains Git activity in its audit log for only seven days by default.</p>
+      <p>For each agent task, record the source repository and revision, credential identifiers and authorized scope outside the temporary workspace. Retain relevant audit evidence separately, use short-lived credentials, and revoke exposed credentials at their issuer. Never store the secret values in the inventory.</p>
+      <p>Sources: <a href="https://www.reuters.com/legal/government/frances-mistral-says-security-incident-hit-sandboxes-2026-12-27/">Mistral statement via Reuters, December 27</a> · <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">Customer notification reporting</a> · <a href="https://docs.mistral.ai/vibe/code/web/sandbox-environment">Vibe sandbox documentation</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/audit-log-for-an-enterprise">GitHub audit log retention</a>.</p>
+    </article>
     <article id="coding-agent-specific-security-checks">
       <time datetime="2026-12-27">December 27, 2026</time>
       <h2><a href="#coding-agent-specific-security-checks">Coding agents need specific security checks, not just security reminders</a></h2>
