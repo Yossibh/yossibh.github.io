@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="authorize-account-not-username">
+      <time datetime="2026-12-29">December 29, 2026</time>
+      <h2><a href="#authorize-account-not-username">PaperCut's AI-discovered flaw: access rights belong to accounts, not usernames</a></h2>
+      <p>On December 29, PaperCut patched seven vulnerabilities following reports of multi-step attacks on internet-facing print servers. One critical flaw (CVE-2026-160620), credited to Anthropic’s security team assisted by Claude, assigned permissions using a normalized username rather than the authenticated account. Normalization converts different text representations into a common form for comparison.</p>
+      <p>A successful sign-in establishes identity, but does not guarantee that permission checks refer to that same identity. Microsoft’s Entra ID guidance illustrates the distinction: use the stable tenant ID and account object ID together, not an email address or username, and still validate the caller’s permissions.</p>
+      <p>Review authorization and data lookup paths for that invariant. Test distinct accounts with matching display names, renamed accounts and tenant boundaries. PaperCut’s bulletin does not establish that this individual flaw was used in every attack or quantify AI’s contribution.</p>
+      <p>Sources: <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">PaperCut security bulletin, December 29</a> · <a href="https://learn.microsoft.com/en-us/entra/identity-platform/claims-validation">Microsoft token validation guidance</a>.</p>
+    </article>
     <article id="gemini-cryptanalysis-safeguards">
       <time datetime="2026-12-28">December 28, 2026</time>
       <h2><a href="#gemini-cryptanalysis-safeguards">Gemini restricts cryptanalysis research, not routine encryption migration</a></h2>
