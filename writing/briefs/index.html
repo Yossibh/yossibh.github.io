@@ -32,6 +32,22 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="qkd-network-keys-not-traffic">
+      <time datetime="2026-12-30">December 30, 2026</time>
+      <h2><a href="#qkd-network-keys-not-traffic">Hong Kong tests a 150-km quantum key network alongside conventional encryption</a></h2>
+      <p>On December 29, Hong Kong Polytechnic University announced a five-site quantum key distribution (QKD) network using commercial optical fibre, expanding on its 55-km trial in 2025. QKD uses light particles to establish shared secret keys and detect disturbances consistent with interception.</p>
+      <p>The new network combines QKD with post-quantum cryptography (mathematical algorithms designed to resist quantum computers) and AES, which encrypts traffic using shared secret keys. QKD alone does not authenticate the other endpoint. It also needs specialized hardware, whereas post-quantum algorithms can run on ordinary computers.</p>
+      <p>The reported 6.7 GHz chip clock rate is not a usable key rate or encrypted data throughput. The network is entering deployment and testing. Before adopting it, ask for measured secret-key rates per link, authentication and relay trust assumptions, and behavior when the quantum link fails.</p>
+      <p>Sources: <a href="https://www.polyu.edu.hk/media/media-releases/2026/1229_polyu-establishes-150km-high-speed-quantum-chip-network/">PolyU, December 29</a> · <a href="https://www.polyu.edu.hk/en/media/media-releases/2025/1112_polyu-successfully-completes-hong-kongs-first-chip-based-quantum-network-and-test/">2025 trial</a> · <a href="https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/">NSA on QKD limitations</a>.</p>
+    </article>
+    <article id="package-import-docs-untrusted-code">
+      <time datetime="2026-12-30">December 30, 2026</time>
+      <h2><a href="#package-import-docs-untrusted-code">The Ansible Galaxy breach shows why documentation generation needs isolation</a></h2>
+      <p>On December 28, the Ansible community confirmed a security incident at Galaxy, its public repository for infrastructure automation packages. StepSecurity reconstructed evidence that Galaxy’s documentation importer ran Python from uploaded packages on registry servers. Generating a reference page can therefore execute untrusted code, much like running a build.</p>
+      <p>The researchers found no malicious changes in 1,026 recovered collection versions published during the incident. That covers the artifacts they could recover, not every download or existing version. The underlying cause has not yet been confirmed by Red Hat.</p>
+      <p>Treat documentation generation, metadata extraction and package inspection as untrusted workloads. Run them in disposable, restricted environments without registry administration or signing credentials, and give publishing authority to a separate trusted process. Verify the exact downloaded artifact against independently trusted evidence rather than trusting a version label.</p>
+      <p>Sources: <a href="https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041?page=2">Ansible community update, December 28</a> · <a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure">StepSecurity investigation</a>. Related: <a href="#scitt-receipt-is-not-release-trust">Software transparency receipts</a>.</p>
+    </article>
     <article id="authorize-account-not-username">
       <time datetime="2026-12-29">December 29, 2026</time>
       <h2><a href="#authorize-account-not-username">PaperCut's AI-discovered flaw: access rights belong to accounts, not usernames</a></h2>
