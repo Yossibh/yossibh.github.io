@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="nist-p256-ed25519-transition-2027">
+      <time datetime="2026-12-31">December 31, 2026</time>
+      <h2><a href="#nist-p256-ed25519-transition-2027">NIST deprecates P-256 and Ed25519 now, with standalone use ending after 2027</a></h2>
+      <p>On December 30, NIST revised its cryptographic transition schedule following AI-assisted mathematical discoveries. P-256, an elliptic curve used to establish shared secrets and sign data, and Ed25519, a signature scheme used for authentication, are now deprecated. Under NIST guidance, standalone use for new key establishment or signing becomes disallowed after 2027. Older signatures can still be verified for legacy use.</p>
+      <p>RSA and P-384/P-521 follow a later schedule: deprecation from 2029, with general disallowance planned from 2033. The announcement provides no public demonstration of a practical P-256 key recovery.</p>
+      <p>One important exception: an approved hybrid key agreement can retain a classical component alongside ML-KEM, a quantum-resistant method for establishing a shared secret. An HTTPS connection may negotiate hybrid protection for its session keys while still relying on a P-256 certificate for authentication. Inventory negotiated key-exchange algorithms and signing keys separately.</p>
+      <p>Sources: <a href="https://csrc.nist.gov/projects/crypto-transitions">NIST, revised December 30</a> · <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">Algorithm-specific dates and exceptions</a> · <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">Joint government statement</a>. Related: <a href="https://yossibh.github.io/tls-two-hop-lab/">Two Hop TLS Lab</a> · <a href="#gemini-cryptanalysis-safeguards">AI cryptanalysis safeguards</a>.</p>
+    </article>
     <article id="qkd-network-keys-not-traffic">
       <time datetime="2026-12-30">December 30, 2026</time>
       <h2><a href="#qkd-network-keys-not-traffic">Hong Kong tests a 150-km quantum key network alongside conventional encryption</a></h2>
