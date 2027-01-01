@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="bittensor-pqc-migration-verifier-audit-gap">
+      <time datetime="2027-01-01">January 1, 2027</time>
+      <h2><a href="#bittensor-pqc-migration-verifier-audit-gap">Bittensor's post-quantum migration exposed a flaw in account verification</a></h2>
+      <p>On December 31, the team behind the Bittensor blockchain reported that a flaw in its account migration feature enabled the theft of approximately 229,000 TAO tokens. The feature lets account owners switch to keys designed to resist quantum computers. An alternative ownership check used RISC Zero, a library that verifies mathematical proofs without repeating the computation they describe. A bug allowed it to accept false claims of ownership. This was a verification failure, not evidence that quantum-resistant signatures were broken.</p>
+      <p>RISC Zero disclosed the flaw with an available fix on December 15. But RustSec, the database used by Bittensor's dependency scanner, added the advisory on December 31. The project also maintained a modified copy of the library outside the scanner's coverage.</p>
+      <p>The team disabled proof-based migrations. For any cryptographic upgrade, track copied dependencies and their upstream advisories separately, and review alternative authentication paths as rigorously as the primary one.</p>
+      <p>Sources: <a href="https://x.com/bittensor/status/2138712987007340704">Bittensor postmortem, December 31</a> · <a href="https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4">RISC Zero advisory</a> · <a href="https://github.com/rustsec/advisory-db/commit/3f99dca">RustSec advisory addition</a> · <a href="https://github.com/RaoFoundation/subtensor/pull/3606">Emergency fix</a> · <a href="https://github.com/RaoFoundation/subtensor/pull/3607">Proposed library upgrade</a>. Related: <a href="#nist-p256-ed25519-transition-2027">NIST's transition schedule</a>.</p>
+    </article>
     <article id="nist-p256-ed25519-transition-2027">
       <time datetime="2026-12-31">December 31, 2026</time>
       <h2><a href="#nist-p256-ed25519-transition-2027">NIST deprecates P-256 and Ed25519 now, with standalone use ending after 2027</a></h2>
