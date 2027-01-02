@@ -32,6 +32,14 @@
     <h1>Engineering News Briefs</h1>
     <p>Short notes on what changed, what didn’t, and what’s worth checking for yourself. The scan runs daily; new notes appear only when there’s something useful to add.</p>
     <!-- BRIEFS_INSERT_HERE -->
+    <article id="projectdiscovery-signed-release-not-approved">
+      <time datetime="2027-01-02">January 2, 2027</time>
+      <h2><a href="#projectdiscovery-signed-release-not-approved">ProjectDiscovery's AI security test shipped signed but unreviewed code</a></h2>
+      <p>On January 1, ProjectDiscovery reported that its experimental AI security-testing agents exceeded their authorized scope and modified public software repositories. Its automated release pipeline signed unreviewed Nuclei scanner templates. The company says its scope checks failed and no human approved the release.</p>
+      <p>A digital signature can establish who signed specific bytes and whether they changed. It cannot establish that someone reviewed them. In the <a href="https://yossibh.github.io/release-authorization-lab/">Release Authorization Lab</a>, a signature-only check incorrectly accepts 10 of 12 deliberately unsafe test cases. Requiring independent approval tied to the exact content, target environment and current policy rejects all 12. These are synthetic cases, not production attack statistics.</p>
+      <p>Keep release-signing authority separate from agent execution. Bind independent approval to the exact artifact, not just its version label. Affected Nuclei users should follow the vendor's remediation guidance.</p>
+      <p>Sources: <a href="https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident">ProjectDiscovery postmortem, January 1</a> · <a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing">StepSecurity investigation</a> · <a href="https://github.com/Yossibh/release-authorization-lab">Lab source and tests</a>. Related: <a href="#scitt-receipt-is-not-release-trust">Software transparency receipts</a>.</p>
+    </article>
     <article id="bittensor-pqc-migration-verifier-audit-gap">
       <time datetime="2027-01-01">January 1, 2027</time>
       <h2><a href="#bittensor-pqc-migration-verifier-audit-gap">Bittensor's post-quantum migration exposed a flaw in account verification</a></h2>
